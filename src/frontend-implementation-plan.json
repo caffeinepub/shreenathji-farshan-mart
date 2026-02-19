@@ -1,0 +1,594 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Shreenathji Farshan Mart - Premium Food Ordering Platform Frontend",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Create distinctive premium visual theme with Indian cultural aesthetics",
+      "acceptanceCriteria": [
+        "Custom color scheme defined with CSS variables",
+        "Unique font families loaded and applied throughout",
+        "Backgrounds use gradients, textures, or patterns (no plain white)",
+        "Design reflects Indian cultural aesthetic elements",
+        "Theme is consistent across all pages"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define CSS custom properties for a premium Indian-inspired color palette with bold dominant colors (deep saffron, rich burgundy, golden amber) and sharp accent colors. Import Google Fonts for unique typography (avoid Inter, Arial, Roboto). Create utility classes for layered gradients, geometric textures, and cultural pattern backgrounds. Ensure no plain white backgrounds are used. Reference generated pattern background image at frontend/public/assets/generated/pattern-background.dim_1920x1080.png for decorative elements."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme with custom color palette matching CSS variables. Configure custom font families. Add custom background patterns and gradient utilities. Define spacing and border radius tokens that support premium aesthetic."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement meaningful page-load staggered animations using Motion library",
+      "acceptanceCriteria": [
+        "Framer Motion library integrated",
+        "Page load animations implemented with stagger effects",
+        "Animations are smooth and purposeful",
+        "Performance remains optimal with animations enabled"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/AnimatedContainer.tsx",
+          "operation": "create",
+          "description": "Create reusable AnimatedContainer component using Framer Motion that provides page-load entrance animations with stagger effects. Export variants for different animation styles (fade-in, slide-up, scale). Make animations configurable via props for delay, duration, and stagger children."
+        },
+        {
+          "path": "frontend/src/components/AnimatedPage.tsx",
+          "operation": "create",
+          "description": "Create AnimatedPage wrapper component that applies consistent page-level entrance animations. Use motion.div with exit animations for page transitions. This component wraps entire page content for smooth transitions."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Create Home page with responsive layout, product categories, featured items, and hero section",
+      "acceptanceCriteria": [
+        "Home page displays hero section with branding",
+        "Product categories are visible and clickable",
+        "Navigation includes cart badge showing item count",
+        "Wishlist icon present in navigation",
+        "Fully responsive across all screen sizes"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Navbar.tsx",
+          "operation": "create",
+          "description": "Create premium navigation bar component with logo/branding, main navigation links, cart icon with badge showing item count from backend getCart(), wishlist icon, and user profile/login controls. Make responsive with hamburger menu for mobile. Use generated icon assets: frontend/public/assets/generated/icon-cart.dim_64x64.png, frontend/public/assets/generated/icon-wishlist.dim_64x64.png, frontend/public/assets/generated/icon-profile.dim_64x64.png. Apply premium design theme."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "create",
+          "description": "Create Home page component with hero section using frontend/public/assets/generated/hero-banner.dim_1920x600.png, product category grid displaying categories from backend getCategories() with category icons (frontend/public/assets/generated/category-namkeen.dim_200x200.png, category-sev.dim_200x200.png, category-gathiya.dim_200x200.png, category-sweets.dim_200x200.png, category-farsan.dim_200x200.png), and featured products section. Wrap with AnimatedPage for entrance animations. Ensure fully responsive layout."
+        },
+        {
+          "path": "frontend/src/hooks/useCart.ts",
+          "operation": "create",
+          "description": "Create custom hook for cart operations using React Query. Implement queries for getCart() and getCartTotal(), mutations for addToCart(), removeFromCart(), updateCartQuantity(), and clearCart(). Return cart items, total, loading states, and mutation functions. Cache cart data and invalidate on mutations."
+        },
+        {
+          "path": "frontend/src/hooks/useCategories.ts",
+          "operation": "create",
+          "description": "Create custom hook for fetching categories using React Query. Query backend getCategories() method. Return categories array, loading state, and error state. Enable caching for categories."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add React Router route for HomePage at root path '/'. Wrap routes with Navbar component to display navigation on all pages. Ensure AnimatePresence wraps route switching for smooth page transitions."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Implement user authentication with Login, Register, and Forgot Password pages using Internet Identity",
+      "acceptanceCriteria": [
+        "Login page with email/password fields and Internet Identity integration",
+        "Registration page with required user fields and validation",
+        "Forgot password page with email recovery flow",
+        "Form validation with clear error messages",
+        "Successful authentication redirects to user dashboard"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/LoginPage.tsx",
+          "operation": "create",
+          "description": "Create Login page using Internet Identity integration via useInternetIdentity hook from the authorization component. Display Internet Identity login button with premium styling. On successful authentication, check if user has profile using getCallerUserProfile(). If no profile exists, show profile setup modal. If profile exists, redirect to user dashboard. Apply premium design theme and AnimatedPage wrapper. Verify the authorization component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/RegisterPage.tsx",
+          "operation": "create",
+          "description": "Create Register page that explains Internet Identity registration process. Provide link/button to initiate Internet Identity authentication flow via useInternetIdentity hook. After first-time login, prompt for user profile information (name, email, phone, address) using UserProfile type from backend interface. Validate all fields before calling saveCallerUserProfile(). Apply premium design theme and AnimatedPage wrapper. Verify the authorization component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/ForgotPasswordPage.tsx",
+          "operation": "create",
+          "description": "Create informational Forgot Password page explaining that Internet Identity manages authentication recovery. Provide link to Internet Identity recovery options. Apply premium design theme and AnimatedPage wrapper. This page serves as guidance since Internet Identity handles password recovery externally."
+        },
+        {
+          "path": "frontend/src/components/ProfileSetupModal.tsx",
+          "operation": "create",
+          "description": "Create modal component for first-time user profile setup. Display form with fields for name, email, phone number, and primary delivery address matching UserProfile type. Validate all required fields. On submit, call saveCallerUserProfile() from backend. Show success message and close modal on successful save. Include loading and error states. Apply premium design styling. Verify the authorization component's usage instructions before implementing to prevent modal flash on load."
+        },
+        {
+          "path": "frontend/src/hooks/useUserProfile.ts",
+          "operation": "create",
+          "description": "Create custom hook for user profile operations using React Query. Implement query for getCallerUserProfile() with proper loading state handling to prevent modal flash (see authorization component usage instructions). Implement mutation for saveCallerUserProfile(). Return profile data, loading states, isFetched flag, and mutation function. Verify the authorization component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add React Router routes for LoginPage ('/login'), RegisterPage ('/register'), and ForgotPasswordPage ('/forgot-password'). Implement global authentication check using useInternetIdentity hook. Show ProfileSetupModal when user is authenticated but has no profile (checking with useUserProfile hook). Handle navigation after successful authentication."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Create User Dashboard with sidebar navigation, statistics, and recent orders",
+      "acceptanceCriteria": [
+        "User dashboard displays with functional sidebar",
+        "Sidebar shows navigation links to profile, orders, wishlist",
+        "Dashboard shows user statistics and recent activity",
+        "Sidebar is responsive and collapsible on mobile",
+        "Consistent with premium design theme"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/DashboardSidebar.tsx",
+          "operation": "create",
+          "description": "Create reusable dashboard sidebar component with navigation links (Profile, Orders, Wishlist, Logout). Make collapsible with toggle button. Responsive design that collapses to hamburger menu on mobile. Apply premium design theme with cultural accents. Accept props for active route highlighting."
+        },
+        {
+          "path": "frontend/src/pages/UserDashboardPage.tsx",
+          "operation": "create",
+          "description": "Create User Dashboard page with DashboardSidebar component. Display user statistics (total orders, wishlist items) from backend queries getMyOrders() and getWishlist(). Show recent orders list with order summaries. Include quick action buttons. Wrap with AnimatedPage. Guard with authorization check ensuring user role. Apply premium design theme."
+        },
+        {
+          "path": "frontend/src/hooks/useOrders.ts",
+          "operation": "create",
+          "description": "Create custom hook for order operations using React Query. Implement query for getMyOrders() to fetch user's orders. Implement query for getOrder(orderId) to fetch single order details. Return orders array, loading states, and refetch functions. Cache order data."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add React Router route for UserDashboardPage at '/dashboard'. Implement route guard that requires user authentication using useInternetIdentity hook and checks user role via authorization component methods. Redirect to login if not authenticated."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Create Admin Dashboard with sidebar, statistics, and management overview",
+      "acceptanceCriteria": [
+        "Admin dashboard shows key metrics and statistics",
+        "Sidebar navigation to manage products, orders, users",
+        "Statistics displayed with visual cards or charts",
+        "Responsive design with collapsible sidebar",
+        "Matches premium design aesthetic"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AdminDashboardPage.tsx",
+          "operation": "create",
+          "description": "Create Admin Dashboard page with DashboardSidebar component configured for admin navigation (Manage Products, Manage Orders, Manage Users). Display admin statistics cards showing total products count from getProducts(), total orders from getAllOrders(), total users from getAllUsers(). Include recent activity section. Wrap with AnimatedPage. Guard with admin authorization check using isCallerAdmin() from backend. Apply premium design theme."
+        },
+        {
+          "path": "frontend/src/hooks/useAdminData.ts",
+          "operation": "create",
+          "description": "Create custom hook for admin-specific data queries using React Query. Implement queries for getAllOrders(), getAllUsers(), and aggregate statistics. Return admin data, loading states, and refetch functions. Cache admin data appropriately."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add React Router route for AdminDashboardPage at '/admin/dashboard'. Implement admin-only route guard using isCallerAdmin() check from backend. Redirect unauthorized users to home page with error message."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Create Manage Products page for admin with add, edit, delete, and image upload functionality",
+      "acceptanceCriteria": [
+        "Admin can add new products with name, description, price, category, and image",
+        "Admin can edit existing product details",
+        "Admin can delete products with confirmation",
+        "Image upload works for product photos",
+        "Products display in organized grid or table format",
+        "Form validation for all product fields"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ManageProductsPage.tsx",
+          "operation": "create",
+          "description": "Create Manage Products page displaying products grid from getProducts(). Include Add Product button that opens ProductFormModal. Each product card shows edit and delete buttons. Delete shows confirmation dialog. Wrap with AnimatedPage. Guard with admin authorization. Use generated product placeholder images (frontend/public/assets/generated/product-namkeen-1.dim_400x400.png, product-sev-1.dim_400x400.png, product-gathiya-1.dim_400x400.png, product-sweets-1.dim_400x400.png) as fallbacks. Apply premium design theme. Verify the blob-storage component's usage instructions before implementing image display."
+        },
+        {
+          "path": "frontend/src/components/ProductFormModal.tsx",
+          "operation": "create",
+          "description": "Create modal component for adding/editing products. Form fields for name, description, price, category (dropdown from getCategories()), and image upload. Use ExternalBlob.fromBytes() for image uploads with progress tracking via withUploadProgress(). Validate all fields. On submit, call addProduct(ProductInput) or updateProduct(ProductUpdate). Handle loading and error states. Apply premium styling. Verify the blob-storage component's usage instructions before implementing image upload handling."
+        },
+        {
+          "path": "frontend/src/hooks/useProducts.ts",
+          "operation": "create",
+          "description": "Create custom hook for product operations using React Query. Implement queries for getProducts() and getProduct(id). Implement mutations for addProduct(), updateProduct(), and deleteProduct(). Handle ExternalBlob conversion for product images. Return products array, loading states, and mutation functions. Invalidate cache on mutations. Verify the blob-storage component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add React Router route for ManageProductsPage at '/admin/products'. Implement admin-only route guard. Wire into admin dashboard sidebar navigation."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Create Product Detail View showing full information, ratings, reviews, and actions",
+      "acceptanceCriteria": [
+        "Product detail page shows all product information",
+        "Product images displayed prominently",
+        "Average rating shown with star visualization",
+        "All customer reviews listed below product details",
+        "Add to Cart button functional",
+        "Add to Wishlist button functional with toggle state",
+        "Review count visible"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ProductDetailPage.tsx",
+          "operation": "create",
+          "description": "Create Product Detail page displaying product from getProduct(id). Show product image using ExternalBlob.getDirectURL() for efficient streaming, name, description, price, category. Display average rating and count from getProductRating(productId) with star visualization. Show Add to Cart button calling addToCart(), and Add to Wishlist button calling addToWishlist()/removeFromWishlist() with toggle state from isInWishlist(). List all reviews from getReviews() with pagination. Include Add Review button for authenticated users. Wrap with AnimatedPage. Apply premium design theme. Verify the blob-storage component's usage instructions before implementing image display."
+        },
+        {
+          "path": "frontend/src/components/StarRating.tsx",
+          "operation": "create",
+          "description": "Create reusable StarRating component for displaying and inputting ratings. Support read-only mode for display and interactive mode for user input. Accept rating value (1-5) and onChange callback. Render 5 stars with filled/half/empty states. Apply premium styling with cultural design elements."
+        },
+        {
+          "path": "frontend/src/components/ReviewList.tsx",
+          "operation": "create",
+          "description": "Create ReviewList component displaying paginated reviews. Each review shows reviewer name, rating (using StarRating component), comment, and date. Implement pagination controls for navigating review pages. Accept productId prop and fetch reviews using getReviews(productId, page, pageSize). Apply premium design theme."
+        },
+        {
+          "path": "frontend/src/components/AddReviewModal.tsx",
+          "operation": "create",
+          "description": "Create modal component for adding reviews. Form with rating selector (using StarRating component in interactive mode) and comment textarea. Validate rating (1-5) and non-empty comment. On submit, call addReview(productId, ReviewInput). Show success/error messages. Check hasUserRatedProduct() first to prevent duplicate ratings. Apply premium styling."
+        },
+        {
+          "path": "frontend/src/hooks/useWishlist.ts",
+          "operation": "create",
+          "description": "Create custom hook for wishlist operations using React Query. Implement query for getWishlist() and isInWishlist(productId). Implement mutations for addToWishlist() and removeFromWishlist(). Return wishlist items, checking functions, loading states, and mutation functions. Invalidate cache on mutations."
+        },
+        {
+          "path": "frontend/src/hooks/useReviews.ts",
+          "operation": "create",
+          "description": "Create custom hook for review operations using React Query. Implement queries for getReviews(productId, page, pageSize), getProductRating(productId), getProductReviewCount(productId), and hasUserRatedProduct(productId). Implement mutations for addReview() and rateProduct(). Return reviews, ratings, counts, loading states, and mutation functions. Cache review data per product."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add React Router route for ProductDetailPage at '/product/:id'. Wire product detail links from HomePage and category pages to navigate to this route with product ID parameter."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Implement Shopping Cart with add, remove, update quantity, and total calculation",
+      "acceptanceCriteria": [
+        "Users can add products to cart from product pages",
+        "Cart page displays all added items with images, names, prices",
+        "Users can remove items from cart",
+        "Users can update item quantities",
+        "Cart total calculated and displayed",
+        "Navigation bar shows cart count badge with current item count",
+        "Cart count updates immediately when items added/removed"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ShoppingCartPage.tsx",
+          "operation": "create",
+          "description": "Create Shopping Cart page displaying cart items from getCart(). Each item shows product image (using ExternalBlob.getDirectURL()), name, price, quantity selector, and remove button. Display cart total from getCartTotal(). Include Proceed to Checkout button. Handle empty cart state. Use updateCartQuantity() for quantity changes and removeFromCart() for removals. Wrap with AnimatedPage. Apply premium design theme. Verify the blob-storage component's usage instructions before implementing image display."
+        },
+        {
+          "path": "frontend/src/components/Navbar.tsx",
+          "operation": "modify",
+          "description": "Enhance Navbar to display cart count badge on cart icon. Fetch cart items using useCart hook and calculate total count. Update badge in real-time when cart changes. Ensure badge is visible and styled prominently with premium design theme."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add React Router route for ShoppingCartPage at '/cart'. Ensure cart icon in Navbar links to this route. Verify cart count updates immediately across the app when items are added or removed."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Create Wishlist system with add, remove, toggle, and view functionality",
+      "acceptanceCriteria": [
+        "Users can add products to wishlist from product pages",
+        "Wishlist icon toggles between saved/unsaved states",
+        "Wishlist page displays all saved products",
+        "Users can remove items from wishlist",
+        "Wishlist persists across sessions",
+        "Visual feedback when toggling wishlist state"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/WishlistPage.tsx",
+          "operation": "create",
+          "description": "Create Wishlist page displaying wishlist products from getWishlist(). Each product card shows image (using ExternalBlob.getDirectURL()), name, price, and remove from wishlist button. Include Add to Cart buttons for each product. Handle empty wishlist state with encouraging message. Wrap with AnimatedPage. Apply premium design theme. Verify the blob-storage component's usage instructions before implementing image display."
+        },
+        {
+          "path": "frontend/src/components/WishlistButton.tsx",
+          "operation": "create",
+          "description": "Create reusable WishlistButton component that toggles wishlist state for a product. Use useWishlist hook to check if product is in wishlist via isInWishlist() and call addToWishlist()/removeFromWishlist(). Display heart icon using frontend/public/assets/generated/icon-wishlist.dim_64x64.png with filled/unfilled states. Show loading state during mutation. Apply premium styling with smooth animations."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add React Router route for WishlistPage at '/wishlist'. Ensure wishlist icon in Navbar links to this route. Wire WishlistButton component into ProductDetailPage and product cards throughout the app."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Create Checkout and Payment page with order summary, address, and payment selection",
+      "acceptanceCriteria": [
+        "Checkout page displays order summary with all cart items",
+        "Delivery address form with validation",
+        "Payment method selection interface",
+        "Order total calculated with itemized breakdown",
+        "Form validation for all required fields",
+        "Proceed to payment button functional"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/CheckoutPage.tsx",
+          "operation": "create",
+          "description": "Create Checkout page displaying order summary from getCart(). Show itemized list of products with quantities and prices. Display cart total from getCartTotal(). Include delivery address form (allow selection from user profile's deliveryAddresses or add new). Payment method selection (radio buttons for available methods). Validate all fields. On submit, call createOrder(deliveryAddress, paymentMethod) and navigate to order confirmation. Wrap with AnimatedPage. Guard with authentication check. Apply premium design theme."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add React Router route for CheckoutPage at '/checkout'. Ensure Proceed to Checkout button in ShoppingCartPage navigates to this route. Implement authentication guard for checkout route."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Create Order Confirmation page showing order details and status after checkout",
+      "acceptanceCriteria": [
+        "Order confirmation page shows after successful checkout",
+        "Order number displayed prominently",
+        "Order details and items listed",
+        "Estimated delivery date shown",
+        "Order status visible",
+        "Option to view order history or return to home"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/OrderConfirmationPage.tsx",
+          "operation": "create",
+          "description": "Create Order Confirmation page displaying order details from getOrder(orderId) route parameter. Show order ID prominently, order status, items list with images, total amount, delivery address, estimated delivery date (calculated from createdAt). Include buttons to View My Orders or Continue Shopping. Wrap with AnimatedPage. Apply premium design theme with celebratory entrance animation."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add React Router route for OrderConfirmationPage at '/order-confirmation/:orderId'. Navigate to this route after successful createOrder() call in CheckoutPage, passing the returned order ID."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Create My Profile page for viewing and editing user information",
+      "acceptanceCriteria": [
+        "Profile page displays current user information",
+        "Users can edit name, email, phone number",
+        "Users can add/edit/delete delivery addresses",
+        "Form validation for all fields",
+        "Changes saved to backend successfully",
+        "Success/error messages displayed"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/MyProfilePage.tsx",
+          "operation": "create",
+          "description": "Create My Profile page displaying user profile from getCallerUserProfile(). Show editable form with fields for name, email, phoneNumber, address, and deliveryAddresses (array). Allow adding/editing/removing delivery addresses. Validate all fields. On submit, call saveCallerUserProfile(UserProfile). Show success/error toast messages. Wrap with AnimatedPage. Guard with authentication check. Apply premium design theme."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add React Router route for MyProfilePage at '/profile'. Wire Profile link in UserDashboard sidebar and Navbar to navigate to this route. Ensure authentication guard is in place."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Implement product rating system with 1-5 stars and average display",
+      "acceptanceCriteria": [
+        "Users can rate products with 1-5 star selection",
+        "Average rating calculated and displayed on product cards",
+        "Average rating shown on product detail pages",
+        "Users cannot rate the same product multiple times",
+        "Star rating interface is intuitive and accessible",
+        "Ratings persist in backend storage"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/RateProductButton.tsx",
+          "operation": "create",
+          "description": "Create RateProductButton component that opens rating modal. Check hasUserRatedProduct() before allowing rating. If already rated, show read-only rating. Otherwise show StarRating component in interactive mode. On rating selection, call rateProduct(productId, rating). Show success message. Apply premium styling."
+        },
+        {
+          "path": "frontend/src/components/ProductCard.tsx",
+          "operation": "create",
+          "description": "Create reusable ProductCard component for displaying products in grids. Show product image (using ExternalBlob.getDirectURL()), name, price, category, and average rating from getProductRating() with StarRating component. Include Add to Cart and WishlistButton. Make clickable to navigate to ProductDetailPage. Apply premium design theme with hover effects. Verify the blob-storage component's usage instructions before implementing image display."
+        },
+        {
+          "path": "frontend/src/pages/ProductDetailPage.tsx",
+          "operation": "modify",
+          "description": "Add RateProductButton component to ProductDetailPage below product details. Display average rating prominently near product title. Show rating count from getProductRating()."
+        }
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "summary": "Implement review system with write, submit, display, and pagination",
+      "acceptanceCriteria": [
+        "Users can write and submit text reviews",
+        "Reviews displayed on product detail page",
+        "Each review shows reviewer name and submission date",
+        "Reviews paginated if more than a reasonable number exist",
+        "Form validation for review content",
+        "Reviews persist in backend storage"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ReviewList.tsx",
+          "operation": "modify",
+          "description": "Enhance ReviewList component to implement pagination using page parameter in getReviews(productId, page, pageSize). Add pagination controls (Previous, Next, page numbers) at bottom. Show current page and total pages calculated from getProductReviewCount(). Handle navigation between pages smoothly. Apply premium styling to pagination controls."
+        },
+        {
+          "path": "frontend/src/components/AddReviewModal.tsx",
+          "operation": "modify",
+          "description": "Ensure AddReviewModal validates comment is non-empty and rating is between 1-5. Show character count for comment field. Display clear validation error messages. On successful submit, refetch reviews to show new review immediately."
+        },
+        {
+          "path": "frontend/src/pages/ProductDetailPage.tsx",
+          "operation": "modify",
+          "description": "Add Add Review button near reviews section that opens AddReviewModal. Only show for authenticated users. Display ReviewList component with pagination for all product reviews."
+        }
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "summary": "Implement pagination for product listing pages",
+      "acceptanceCriteria": [
+        "Product listings show limited items per page",
+        "Pagination controls display at bottom of product grid",
+        "Previous/Next buttons functional",
+        "Page numbers clickable and indicate current page",
+        "Smooth transitions between pages",
+        "Maintains filters/search when paginating"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/PaginatedProductGrid.tsx",
+          "operation": "create",
+          "description": "Create PaginatedProductGrid component that displays products in grid with pagination. Fetch products from getProducts(), implement client-side pagination with configurable items per page (12-16). Display ProductCard components for each product. Include pagination controls at bottom with Previous, Next, and page number buttons. Maintain current page state. Apply premium design theme with smooth page transitions."
+        },
+        {
+          "path": "frontend/src/pages/ProductsPage.tsx",
+          "operation": "create",
+          "description": "Create Products page displaying all products using PaginatedProductGrid component. Include category filter (from getCategories()) and search functionality. Maintain filter/search state when navigating between pages. Wrap with AnimatedPage. Apply premium design theme."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add React Router route for ProductsPage at '/products'. Add link in Navbar to navigate to products listing. Ensure category clicks on HomePage navigate to ProductsPage with category filter applied."
+        }
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "summary": "Create admin order management with view all orders and status updates",
+      "acceptanceCriteria": [
+        "Admin can view list of all orders",
+        "Order details display customer information, items, totals",
+        "Orders show current status and date",
+        "Admin can update order status (pending, processing, delivered, etc.)",
+        "Orders sortable and filterable",
+        "Search functionality for orders"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ManageOrdersPage.tsx",
+          "operation": "create",
+          "description": "Create Manage Orders page displaying all orders from getAllOrders(). Show orders in table or cards with order ID, customer name, total amount, status, date. Each order has View Details button and status dropdown for updating. Implement sorting by date/status and search by order ID or customer name. On status change, call updateOrderStatus(orderId, status). Wrap with AnimatedPage. Guard with admin authorization. Apply premium design theme."
+        },
+        {
+          "path": "frontend/src/components/OrderDetailsModal.tsx",
+          "operation": "create",
+          "description": "Create modal component displaying full order details from getOrder(orderId). Show order ID, customer information, delivery address, payment method, order items with images and prices, total amount, status, and created date. Include status update dropdown for admins. Apply premium styling."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add React Router route for ManageOrdersPage at '/admin/orders'. Wire into admin dashboard sidebar navigation. Implement admin-only route guard."
+        }
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "summary": "Create admin user management with view, details, and activate/deactivate",
+      "acceptanceCriteria": [
+        "Admin can view list of all registered users",
+        "User list shows name, email, registration date, status",
+        "Admin can view detailed user information",
+        "Admin can activate/deactivate user accounts",
+        "Users searchable and filterable",
+        "Changes reflected immediately in system"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ManageUsersPage.tsx",
+          "operation": "create",
+          "description": "Create Manage Users page displaying all users from getAllUsers(). For each user Principal, fetch profile using getUserProfile(user) or getUserDetails(user). Show user list in table with name, email, and Principal ID. Include View Details button for each user. Implement search by name or email. Allow admin to assign roles using assignCallerUserRole(user, role) - display role management controls. Wrap with AnimatedPage. Guard with admin authorization. Apply premium design theme."
+        },
+        {
+          "path": "frontend/src/components/UserDetailsModal.tsx",
+          "operation": "create",
+          "description": "Create modal component displaying user details from getUserDetails(user). Show full profile information including name, email, phone, addresses, and current role from backend. Include role assignment controls for admins. Apply premium styling."
+        },
+        {
+          "path": "frontend/src/hooks/useAdminData.ts",
+          "operation": "modify",
+          "description": "Enhance useAdminData hook to include mutation for assignCallerUserRole(). Add methods for fetching individual user details. Return user management functions and loading states."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add React Router route for ManageUsersPage at '/admin/users'. Wire into admin dashboard sidebar navigation. Implement admin-only route guard."
+        }
+      ]
+    },
+    {
+      "id": "REQ-20",
+      "summary": "Ensure full responsiveness across mobile, tablet, and desktop with mobile-friendly navigation",
+      "acceptanceCriteria": [
+        "All pages render correctly on mobile devices (320px+)",
+        "All pages render correctly on tablets (768px+)",
+        "All pages render correctly on desktop (1024px+)",
+        "Navigation collapses to hamburger menu on mobile",
+        "Dashboard sidebars collapse/adapt on mobile",
+        "Touch-friendly interface elements on mobile",
+        "No horizontal scrolling on any screen size"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Navbar.tsx",
+          "operation": "modify",
+          "description": "Enhance Navbar with responsive breakpoints. Implement hamburger menu for mobile (< 768px) that slides in/out navigation links. Ensure cart badge, wishlist icon, and profile controls remain accessible on mobile. Use Tailwind responsive utilities (sm:, md:, lg:) for layout adjustments. Make touch targets minimum 44x44px. Test at 320px, 768px, and 1024px+ widths."
+        },
+        {
+          "path": "frontend/src/components/DashboardSidebar.tsx",
+          "operation": "modify",
+          "description": "Make DashboardSidebar fully responsive. On mobile (< 768px), sidebar collapses into hamburger menu or slides over content. On tablet (768px+), sidebar can be collapsible. On desktop (1024px+), sidebar displays persistently. Use Tailwind responsive classes. Ensure smooth transitions. Test collapsing behavior across breakpoints."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add responsive utility classes and ensure base styles prevent horizontal scrolling (overflow-x: hidden on html/body). Define mobile-first responsive font sizes, spacing, and container max-widths. Test all premium design elements work across screen sizes."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Configure Tailwind breakpoints if custom sizes needed. Ensure responsive utilities are properly configured for mobile-first design. Define container settings for max-widths at different breakpoints."
+        }
+      ]
+    }
+  ]
+}

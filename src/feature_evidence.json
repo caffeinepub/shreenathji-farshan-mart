@@ -1,0 +1,411 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-distinctive-premium-visual-theme-inspired-by-indian-cultural-aesthetics-with-bold-dominant-colors-and-sharp-accents-use-unique-beautiful-fonts-that-elevate-brand-personality-implement-layered-gradients-geometric-textures-or-cultural-patterns-for-backgrounds-use-css-variables-for-theme-consistency-avoid-plain-white-backgrounds-clich-purple-gradients-generic-ai-style-designs-and-common-fonts-like-inter-arial-or-roboto",
+      "featureTitle": "Create a distinctive, premium visual theme inspired by Indian cultural aesthetics with bold dominant colors and sharp accents. Use unique, beautiful fonts that elevate brand personality. Implement layered gradients, geometric textures, or cultural patterns for backgrounds. Use CSS variables for theme consistency. Avoid plain white backgrounds, cliché purple gradients, generic AI-style designs, and common fonts like Inter, Arial, or Roboto.",
+      "files": [
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-meaningful-page-load-staggered-animations-using-motion-library-for-react-focus-on-strong-entrance-animations-rather-than-excessive-micro-interactions-ensure-animations-feel-intentional-and-premium-not-template-like",
+      "featureTitle": "Implement meaningful page-load staggered animations using Motion library for React. Focus on strong entrance animations rather than excessive micro-interactions. Ensure animations feel intentional and premium, not template-like.",
+      "files": [
+        "frontend/src/components/AnimatedPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-home-page-index-with-responsive-layout-featuring-product-categories-featured-items-and-hero-section-include-navigation-bar-with-cart-count-badge-and-wishlist-icon-apply-the-premium-design-theme-consistently",
+      "featureTitle": "Create Home page (index) with responsive layout featuring product categories, featured items, and hero section. Include navigation bar with cart count badge and wishlist icon. Apply the premium design theme consistently.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Navbar.tsx",
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-user-authentication-system-with-login-page-register-page-and-forgot-password-page-integrate-with-internet-identity-for-authentication-include-form-validation-and-error-handling",
+      "featureTitle": "Implement user authentication system with Login page, Register page, and Forgot Password page. Integrate with Internet Identity for authentication. Include form validation and error handling.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/ProfileSetupModal.tsx",
+        "frontend/src/pages/ForgotPasswordPage.tsx",
+        "frontend/src/pages/LoginPage.tsx",
+        "frontend/src/pages/RegisterPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-user-dashboard-page-with-sidebar-navigation-showing-user-statistics-recent-orders-and-quick-actions-ensure-sidebar-is-collapsible-on-mobile-devices",
+      "featureTitle": "Create User Dashboard page with sidebar navigation showing user statistics, recent orders, and quick actions. Ensure sidebar is collapsible on mobile devices.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/UserDashboardPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-admin-dashboard-page-with-sidebar-navigation-displaying-order-statistics-product-count-user-count-and-recent-activity-include-visual-charts-or-statistics-cards",
+      "featureTitle": "Create Admin Dashboard page with sidebar navigation displaying order statistics, product count, user count, and recent activity. Include visual charts or statistics cards.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/AdminDashboardPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-manage-products-page-for-admin-with-functionality-to-add-edit-and-delete-products-including-image-upload-display-products-in-a-table-or-grid-with-action-buttons-implement-image-upload-handling-for-product-photos",
+      "featureTitle": "Create Manage Products page for admin with functionality to add, edit, and delete products including image upload. Display products in a table or grid with action buttons. Implement image upload handling for product photos.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/ProductFormModal.tsx",
+        "frontend/src/pages/ManageProductsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-product-detail-view-page-showing-full-product-information-images-price-description-rating-1-5-stars-and-all-customer-reviews-include-add-to-cart-and-add-to-wishlist-buttons-display-average-rating-and-review-count",
+      "featureTitle": "Create Product Detail View page showing full product information, images, price, description, rating (1-5 stars), and all customer reviews. Include Add to Cart and Add to Wishlist buttons. Display average rating and review count.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/StarRating.tsx",
+        "frontend/src/pages/ProductDetailPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-shopping-cart-functionality-allowing-users-to-add-products-remove-products-update-quantities-and-view-cart-total-display-cart-count-badge-in-navigation-bar-that-updates-in-real-time",
+      "featureTitle": "Implement Shopping Cart functionality allowing users to add products, remove products, update quantities, and view cart total. Display cart count badge in navigation bar that updates in real-time.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Navbar.tsx",
+        "frontend/src/pages/ShoppingCartPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-wishlist-system-allowing-users-to-add-and-remove-products-implement-wishlist-icon-toggle-that-shows-saved-state-create-wishlist-view-page-showing-all-saved-items",
+      "featureTitle": "Create Wishlist system allowing users to add and remove products. Implement wishlist icon toggle that shows saved state. Create wishlist view page showing all saved items.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/WishlistButton.tsx",
+        "frontend/src/pages/WishlistPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-checkout-and-payment-page-with-order-summary-delivery-address-form-and-payment-method-selection-calculate-order-total-with-any-applicable-fees",
+      "featureTitle": "Create Checkout and Payment page with order summary, delivery address form, and payment method selection. Calculate order total with any applicable fees.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/CheckoutPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-order-confirmation-page-displaying-order-details-order-number-estimated-delivery-date-and-order-status-after-successful-checkout",
+      "featureTitle": "Create Order Confirmation page displaying order details, order number, estimated delivery date, and order status after successful checkout.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/OrderConfirmationPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-my-profile-page-allowing-users-to-view-and-edit-their-profile-information-including-name-email-phone-number-and-delivery-addresses-include-form-validation",
+      "featureTitle": "Create My Profile page allowing users to view and edit their profile information including name, email, phone number, and delivery addresses. Include form validation.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/MyProfilePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-product-rating-system-allowing-authenticated-users-to-rate-products-from-1-to-5-stars-display-average-rating-on-product-cards-and-detail-pages-prevent-duplicate-ratings-from-same-user",
+      "featureTitle": "Implement product rating system allowing authenticated users to rate products from 1 to 5 stars. Display average rating on product cards and detail pages. Prevent duplicate ratings from same user.",
+      "files": [
+        "frontend/src/components/ProductCard.tsx",
+        "frontend/src/pages/ProductDetailPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-14"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-review-system-allowing-authenticated-users-to-write-and-submit-reviews-for-products-display-all-reviews-on-product-detail-page-with-reviewer-name-and-date-include-pagination-if-many-reviews-exist",
+      "featureTitle": "Implement review system allowing authenticated users to write and submit reviews for products. Display all reviews on product detail page with reviewer name and date. Include pagination if many reviews exist.",
+      "files": [
+        "frontend/src/pages/ProductDetailPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-15"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-pagination-for-product-listing-pages-display-products-in-pages-with-navigation-controls-previous-next-page-numbers-allow-configurable-items-per-page",
+      "featureTitle": "Implement pagination for product listing pages. Display products in pages with navigation controls (Previous, Next, page numbers). Allow configurable items per page.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/ProductsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-16"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-admin-functionality-to-view-all-orders-with-details-including-order-id-customer-name-items-total-amount-status-and-date-allow-admin-to-update-order-status",
+      "featureTitle": "Create admin functionality to view all orders with details including order ID, customer name, items, total amount, status, and date. Allow admin to update order status.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/ManageOrdersPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-17"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-admin-functionality-to-manage-users-including-viewing-user-list-user-details-and-ability-to-activate-deactivate-user-accounts",
+      "featureTitle": "Create admin functionality to manage users including viewing user list, user details, and ability to activate/deactivate user accounts.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/ManageUsersPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-18"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-ensure-all-pages-are-fully-responsive-across-mobile-tablet-and-desktop-screen-sizes-implement-mobile-friendly-navigation-with-hamburger-menu-test-layouts-at-common-breakpoints",
+      "featureTitle": "Ensure all pages are fully responsive across mobile, tablet, and desktop screen sizes. Implement mobile-friendly navigation with hamburger menu. Test layouts at common breakpoints.",
+      "files": [
+        "frontend/src/components/Navbar.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-20"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

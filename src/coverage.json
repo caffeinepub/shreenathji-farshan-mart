@@ -1,0 +1,445 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-19T13:56:33.655Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 20,
+    "implemented": 19,
+    "items": [
+      {
+        "id": "REQ-1",
+        "summary": "Create a distinctive, premium visual theme inspired by Indian cultural aesthetics with bold dominant colors and sharp accents. Use unique, beautiful fonts that elevate brand personality. Implement layered gradients, geometric textures, or cultural patterns for backgrounds. Use CSS variables for theme consistency. Avoid plain white backgrounds, cliché purple gradients, generic AI-style designs, and common fonts like Inter, Arial, or Roboto.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js"
+        ],
+        "matchedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js"
+        ]
+      },
+      {
+        "id": "REQ-10",
+        "summary": "Create Wishlist system allowing users to add and remove products. Implement wishlist icon toggle that shows saved state. Create wishlist view page showing all saved items.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/WishlistPage.tsx",
+          "frontend/src/components/WishlistButton.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/WishlistPage.tsx",
+          "frontend/src/components/WishlistButton.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-11",
+        "summary": "Create Checkout and Payment page with order summary, delivery address form, and payment method selection. Calculate order total with any applicable fees.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/CheckoutPage.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/CheckoutPage.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-12",
+        "summary": "Create Order Confirmation page displaying order details, order number, estimated delivery date, and order status after successful checkout.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/OrderConfirmationPage.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/OrderConfirmationPage.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-13",
+        "summary": "Create My Profile page allowing users to view and edit their profile information including name, email, phone number, and delivery addresses. Include form validation.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/MyProfilePage.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/MyProfilePage.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-14",
+        "summary": "Implement product rating system allowing authenticated users to rate products from 1 to 5 stars. Display average rating on product cards and detail pages. Prevent duplicate ratings from same user.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/RateProductButton.tsx",
+          "frontend/src/components/ProductCard.tsx",
+          "frontend/src/pages/ProductDetailPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/ProductCard.tsx",
+          "frontend/src/pages/ProductDetailPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-15",
+        "summary": "Implement review system allowing authenticated users to write and submit reviews for products. Display all reviews on product detail page with reviewer name and date. Include pagination if many reviews exist.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/ReviewList.tsx",
+          "frontend/src/components/AddReviewModal.tsx",
+          "frontend/src/pages/ProductDetailPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/ProductDetailPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-16",
+        "summary": "Implement pagination for product listing pages. Display products in pages with navigation controls (Previous, Next, page numbers). Allow configurable items per page.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/PaginatedProductGrid.tsx",
+          "frontend/src/pages/ProductsPage.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/ProductsPage.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-17",
+        "summary": "Create admin functionality to view all orders with details including order ID, customer name, items, total amount, status, and date. Allow admin to update order status.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/ManageOrdersPage.tsx",
+          "frontend/src/components/OrderDetailsModal.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/ManageOrdersPage.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-18",
+        "summary": "Create admin functionality to manage users including viewing user list, user details, and ability to activate/deactivate user accounts.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/ManageUsersPage.tsx",
+          "frontend/src/components/UserDetailsModal.tsx",
+          "frontend/src/hooks/useAdminData.ts",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/ManageUsersPage.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-19",
+        "summary": "Create backend data models in Motoko for Users, Admins, Products, Categories, Cart items, Wishlist items, Orders, Order items, Reviews, and Ratings with proper relationships and data structures. Implement stable storage for data persistence across canister upgrades.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-2",
+        "summary": "Implement meaningful page-load staggered animations using Motion library for React. Focus on strong entrance animations rather than excessive micro-interactions. Ensure animations feel intentional and premium, not template-like.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/AnimatedContainer.tsx",
+          "frontend/src/components/AnimatedPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/AnimatedPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-20",
+        "summary": "Ensure all pages are fully responsive across mobile, tablet, and desktop screen sizes. Implement mobile-friendly navigation with hamburger menu. Test layouts at common breakpoints.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/Navbar.tsx",
+          "frontend/src/components/DashboardSidebar.tsx",
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/Navbar.tsx",
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js"
+        ]
+      },
+      {
+        "id": "REQ-3",
+        "summary": "Create Home page (index) with responsive layout featuring product categories, featured items, and hero section. Include navigation bar with cart count badge and wishlist icon. Apply the premium design theme consistently.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/Navbar.tsx",
+          "frontend/src/pages/HomePage.tsx",
+          "frontend/src/hooks/useCart.ts",
+          "frontend/src/hooks/useCategories.ts",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/Navbar.tsx",
+          "frontend/src/pages/HomePage.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-4",
+        "summary": "Implement user authentication system with Login page, Register page, and Forgot Password page. Integrate with Internet Identity for authentication. Include form validation and error handling.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/LoginPage.tsx",
+          "frontend/src/pages/RegisterPage.tsx",
+          "frontend/src/pages/ForgotPasswordPage.tsx",
+          "frontend/src/components/ProfileSetupModal.tsx",
+          "frontend/src/hooks/useUserProfile.ts",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/LoginPage.tsx",
+          "frontend/src/pages/RegisterPage.tsx",
+          "frontend/src/pages/ForgotPasswordPage.tsx",
+          "frontend/src/components/ProfileSetupModal.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-5",
+        "summary": "Create User Dashboard page with sidebar navigation showing user statistics, recent orders, and quick actions. Ensure sidebar is collapsible on mobile devices.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/DashboardSidebar.tsx",
+          "frontend/src/pages/UserDashboardPage.tsx",
+          "frontend/src/hooks/useOrders.ts",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/UserDashboardPage.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-6",
+        "summary": "Create Admin Dashboard page with sidebar navigation displaying order statistics, product count, user count, and recent activity. Include visual charts or statistics cards.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/AdminDashboardPage.tsx",
+          "frontend/src/hooks/useAdminData.ts",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/AdminDashboardPage.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-7",
+        "summary": "Create Manage Products page for admin with functionality to add, edit, and delete products including image upload. Display products in a table or grid with action buttons. Implement image upload handling for product photos.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/ManageProductsPage.tsx",
+          "frontend/src/components/ProductFormModal.tsx",
+          "frontend/src/hooks/useProducts.ts",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/ManageProductsPage.tsx",
+          "frontend/src/components/ProductFormModal.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-8",
+        "summary": "Create Product Detail View page showing full product information, images, price, description, rating (1-5 stars), and all customer reviews. Include Add to Cart and Add to Wishlist buttons. Display average rating and review count.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/ProductDetailPage.tsx",
+          "frontend/src/components/StarRating.tsx",
+          "frontend/src/components/ReviewList.tsx",
+          "frontend/src/components/AddReviewModal.tsx",
+          "frontend/src/hooks/useWishlist.ts",
+          "frontend/src/hooks/useReviews.ts",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/ProductDetailPage.tsx",
+          "frontend/src/components/StarRating.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-9",
+        "summary": "Implement Shopping Cart functionality allowing users to add products, remove products, update quantities, and view cart total. Display cart count badge in navigation bar that updates in real-time.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/ShoppingCartPage.tsx",
+          "frontend/src/components/Navbar.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/ShoppingCartPage.tsx",
+          "frontend/src/components/Navbar.tsx",
+          "frontend/src/App.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/authorization/MixinAuthorization.mo",
+    "backend/authorization/access-control.mo",
+    "backend/blob-storage/Mixin.mo",
+    "backend/blob-storage/Storage.mo",
+    "backend/main.mo",
+    "build-request.json",
+    "build-template/Dockerfile",
+    "build-template/LICENSE",
+    "build-template/README.md",
+    "build-template/deploy.sh",
+    "build-template/icp.yaml",
+    "build-template/package.json",
+    "build-template/pnpm-lock.yaml",
+    "build-template/pnpm-workspace.yaml",
+    "build-template/scripts/prune-unused-images.js",
+    "build-template/scripts/resize-images.js",
+    "build-template/src/backend/canister.yaml",
+    "build-template/src/backend/system-idl/aaaaa-aa.did",
+    "build-template/src/frontend/canister.yaml",
+    "build-template/src/frontend/components.json",
+    "build-template/src/frontend/env.json",
+    "build-template/src/frontend/eslint-rules/no-bigint-in-query-keys.js",
+    "build-template/src/frontend/eslint-rules/require-internet-identity-provider.js",
+    "build-template/src/frontend/eslint.config.js",
+    "build-template/src/frontend/package.json",
+    "build-template/src/frontend/postcss.config.js",
+    "build-template/src/frontend/src/components/ui/accordion.tsx",
+    "build-template/src/frontend/src/components/ui/alert-dialog.tsx",
+    "build-template/src/frontend/src/components/ui/alert.tsx",
+    "build-template/src/frontend/src/components/ui/aspect-ratio.tsx",
+    "build-template/src/frontend/src/components/ui/avatar.tsx",
+    "build-template/src/frontend/src/components/ui/badge.tsx",
+    "build-template/src/frontend/src/components/ui/breadcrumb.tsx",
+    "build-template/src/frontend/src/components/ui/button.tsx",
+    "build-template/src/frontend/src/components/ui/calendar.tsx",
+    "build-template/src/frontend/src/components/ui/card.tsx",
+    "build-template/src/frontend/src/components/ui/carousel.tsx",
+    "build-template/src/frontend/src/components/ui/chart.tsx",
+    "build-template/src/frontend/src/components/ui/checkbox.tsx",
+    "build-template/src/frontend/src/components/ui/collapsible.tsx",
+    "build-template/src/frontend/src/components/ui/command.tsx",
+    "build-template/src/frontend/src/components/ui/context-menu.tsx",
+    "build-template/src/frontend/src/components/ui/dialog.tsx",
+    "build-template/src/frontend/src/components/ui/drawer.tsx",
+    "build-template/src/frontend/src/components/ui/dropdown-menu.tsx",
+    "build-template/src/frontend/src/components/ui/form.tsx",
+    "build-template/src/frontend/src/components/ui/hover-card.tsx",
+    "build-template/src/frontend/src/components/ui/input-otp.tsx",
+    "build-template/src/frontend/src/components/ui/input.tsx",
+    "build-template/src/frontend/src/components/ui/label.tsx",
+    "build-template/src/frontend/src/components/ui/menubar.tsx",
+    "build-template/src/frontend/src/components/ui/navigation-menu.tsx",
+    "build-template/src/frontend/src/components/ui/pagination.tsx",
+    "build-template/src/frontend/src/components/ui/popover.tsx",
+    "build-template/src/frontend/src/components/ui/progress.tsx",
+    "build-template/src/frontend/src/components/ui/radio-group.tsx",
+    "build-template/src/frontend/src/components/ui/resizable.tsx",
+    "build-template/src/frontend/src/components/ui/scroll-area.tsx",
+    "build-template/src/frontend/src/components/ui/select.tsx",
+    "build-template/src/frontend/src/components/ui/separator.tsx",
+    "build-template/src/frontend/src/components/ui/sheet.tsx",
+    "build-template/src/frontend/src/components/ui/sidebar.tsx",
+    "build-template/src/frontend/src/components/ui/skeleton.tsx",
+    "build-template/src/frontend/src/components/ui/slider.tsx",
+    "build-template/src/frontend/src/components/ui/sonner.tsx",
+    "build-template/src/frontend/src/components/ui/switch.tsx",
+    "build-template/src/frontend/src/components/ui/table.tsx",
+    "build-template/src/frontend/src/components/ui/tabs.tsx",
+    "build-template/src/frontend/src/components/ui/textarea.tsx",
+    "build-template/src/frontend/src/components/ui/toggle-group.tsx",
+    "build-template/src/frontend/src/components/ui/toggle.tsx",
+    "build-template/src/frontend/src/components/ui/tooltip.tsx",
+    "build-template/src/frontend/src/hooks/use-mobile.tsx",
+    "build-template/src/frontend/src/lib/utils.ts",
+    "build-template/src/frontend/tsconfig.json",
+    "build-template/src/frontend/vite.config.js",
+    "build-template/tsconfig.json",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/public/assets/generated/category-farsan.dim_200x200.png",
+    "frontend/public/assets/generated/category-gathiya.dim_200x200.png",
+    "frontend/public/assets/generated/category-namkeen.dim_200x200.png",
+    "frontend/public/assets/generated/category-sev.dim_200x200.png",
+    "frontend/public/assets/generated/category-sweets.dim_200x200.png",
+    "frontend/public/assets/generated/hero-banner.dim_1920x600.png",
+    "frontend/public/assets/generated/icon-cart.dim_64x64.png",
+    "frontend/public/assets/generated/icon-profile.dim_64x64.png",
+    "frontend/public/assets/generated/icon-wishlist.dim_64x64.png",
+    "frontend/public/assets/generated/pattern-background.dim_1920x1080.png",
+    "frontend/public/assets/generated/product-gathiya-1.dim_400x400.png",
+    "frontend/public/assets/generated/product-namkeen-1.dim_400x400.png",
+    "frontend/public/assets/generated/product-sev-1.dim_400x400.png",
+    "frontend/public/assets/generated/product-sweets-1.dim_400x400.png",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/AnimatedPage.tsx",
+    "frontend/src/components/Footer.tsx",
+    "frontend/src/components/Navbar.tsx",
+    "frontend/src/components/ProductCard.tsx",
+    "frontend/src/components/ProductFormModal.tsx",
+    "frontend/src/components/ProfileSetupModal.tsx",
+    "frontend/src/components/StarRating.tsx",
+    "frontend/src/components/WishlistButton.tsx",
+    "frontend/src/config.ts",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/AdminDashboardPage.tsx",
+    "frontend/src/pages/CheckoutPage.tsx",
+    "frontend/src/pages/ForgotPasswordPage.tsx",
+    "frontend/src/pages/HomePage.tsx",
+    "frontend/src/pages/LoginPage.tsx",
+    "frontend/src/pages/ManageOrdersPage.tsx",
+    "frontend/src/pages/ManageProductsPage.tsx",
+    "frontend/src/pages/ManageUsersPage.tsx",
+    "frontend/src/pages/MyProfilePage.tsx",
+    "frontend/src/pages/OrderConfirmationPage.tsx",
+    "frontend/src/pages/ProductDetailPage.tsx",
+    "frontend/src/pages/ProductsPage.tsx",
+    "frontend/src/pages/RegisterPage.tsx",
+    "frontend/src/pages/ShoppingCartPage.tsx",
+    "frontend/src/pages/UserDashboardPage.tsx",
+    "frontend/src/pages/WishlistPage.tsx",
+    "frontend/src/ui-summary.json",
+    "frontend/src/utils/StorageClient.ts",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

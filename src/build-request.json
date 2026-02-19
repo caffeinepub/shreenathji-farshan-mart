@@ -1,0 +1,507 @@
+{
+  "kind": "build_request",
+  "title": "Build Shreenathji Farshan Mart - Premium Food Ordering Platform",
+  "projectName": "Shreenathji Farshan Mart",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a distinctive, premium visual theme inspired by Indian cultural aesthetics with bold dominant colors and sharp accents. Use unique, beautiful fonts that elevate brand personality. Implement layered gradients, geometric textures, or cultural patterns for backgrounds. Use CSS variables for theme consistency. Avoid plain white backgrounds, cliché purple gradients, generic AI-style designs, and common fonts like Inter, Arial, or Roboto.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Avoid generic AI-style designs. Create a distinctive, creative, premium UI.",
+          "Use bold dominant colors with sharp accents.",
+          "Can draw inspiration from Indian cultural aesthetics"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Custom color scheme defined with CSS variables",
+        "Unique font families loaded and applied throughout",
+        "Backgrounds use gradients, textures, or patterns (no plain white)",
+        "Design reflects Indian cultural aesthetic elements",
+        "Theme is consistent across all pages"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement meaningful page-load staggered animations using Motion library for React. Focus on strong entrance animations rather than excessive micro-interactions. Ensure animations feel intentional and premium, not template-like.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Use meaningful animations.",
+          "Focus on strong page-load staggered animations.",
+          "Use Motion library for React where suitable."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Framer Motion library integrated",
+        "Page load animations implemented with stagger effects",
+        "Animations are smooth and purposeful",
+        "Performance remains optimal with animations enabled"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Create Home page (index) with responsive layout featuring product categories, featured items, and hero section. Include navigation bar with cart count badge and wishlist icon. Apply the premium design theme consistently.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "1. index (Home page)",
+          "Cart count badge in navbar",
+          "Wishlist icon toggle"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Home page displays hero section with branding",
+        "Product categories are visible and clickable",
+        "Navigation includes cart badge showing item count",
+        "Wishlist icon present in navigation",
+        "Fully responsive across all screen sizes"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement user authentication system with Login page, Register page, and Forgot Password page. Integrate with Internet Identity for authentication. Include form validation and error handling.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "2. login",
+          "3. register",
+          "4. forgot_password",
+          "Register / Login"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Login page with email/password fields and Internet Identity integration",
+        "Registration page with required user fields and validation",
+        "Forgot password page with email recovery flow",
+        "Form validation with clear error messages",
+        "Successful authentication redirects to user dashboard"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Create User Dashboard page with sidebar navigation showing user statistics, recent orders, and quick actions. Ensure sidebar is collapsible on mobile devices.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "5. user_dashboard (with sidebar)",
+          "Sidebar navigation in dashboards"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User dashboard displays with functional sidebar",
+        "Sidebar shows navigation links to profile, orders, wishlist",
+        "Dashboard shows user statistics and recent activity",
+        "Sidebar is responsive and collapsible on mobile",
+        "Consistent with premium design theme"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Create Admin Dashboard page with sidebar navigation displaying order statistics, product count, user count, and recent activity. Include visual charts or statistics cards.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "6. admin_dashboard (with sidebar)",
+          "Dashboard with sidebar"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin dashboard shows key metrics and statistics",
+        "Sidebar navigation to manage products, orders, users",
+        "Statistics displayed with visual cards or charts",
+        "Responsive design with collapsible sidebar",
+        "Matches premium design aesthetic"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Create Manage Products page for admin with functionality to add, edit, and delete products including image upload. Display products in a table or grid with action buttons. Implement image upload handling for product photos.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "7. manage_products (Admin can add, edit, delete products with images)",
+          "Add products (with image upload)",
+          "Edit products",
+          "Delete products"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin can add new products with name, description, price, category, and image",
+        "Admin can edit existing product details",
+        "Admin can delete products with confirmation",
+        "Image upload works for product photos",
+        "Products display in organized grid or table format",
+        "Form validation for all product fields"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Create Product Detail View page showing full product information, images, price, description, rating (1-5 stars), and all customer reviews. Include Add to Cart and Add to Wishlist buttons. Display average rating and review count.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "8. product_detail_view (Full details, rating, reviews)",
+          "Product rating (1–5 stars)",
+          "View all reviews",
+          "Rating system visible on product page"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Product detail page shows all product information",
+        "Product images displayed prominently",
+        "Average rating shown with star visualization",
+        "All customer reviews listed below product details",
+        "Add to Cart button functional",
+        "Add to Wishlist button functional with toggle state",
+        "Review count visible"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Implement Shopping Cart functionality allowing users to add products, remove products, update quantities, and view cart total. Display cart count badge in navigation bar that updates in real-time.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "9. shopping_cart (Add/remove products)",
+          "Add to cart",
+          "Remove from cart",
+          "Cart count badge in navbar"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can add products to cart from product pages",
+        "Cart page displays all added items with images, names, prices",
+        "Users can remove items from cart",
+        "Users can update item quantities",
+        "Cart total calculated and displayed",
+        "Navigation bar shows cart count badge with current item count",
+        "Cart count updates immediately when items added/removed"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Create Wishlist system allowing users to add and remove products. Implement wishlist icon toggle that shows saved state. Create wishlist view page showing all saved items.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Add to wishlist",
+          "View wishlist",
+          "Wishlist icon toggle"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can add products to wishlist from product pages",
+        "Wishlist icon toggles between saved/unsaved states",
+        "Wishlist page displays all saved products",
+        "Users can remove items from wishlist",
+        "Wishlist persists across sessions",
+        "Visual feedback when toggling wishlist state"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Create Checkout and Payment page with order summary, delivery address form, and payment method selection. Calculate order total with any applicable fees.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "10. checkout_and_payment",
+          "Checkout & payment page"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Checkout page displays order summary with all cart items",
+        "Delivery address form with validation",
+        "Payment method selection interface",
+        "Order total calculated with itemized breakdown",
+        "Form validation for all required fields",
+        "Proceed to payment button functional"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Create Order Confirmation page displaying order details, order number, estimated delivery date, and order status after successful checkout.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "11. order_confirmation",
+          "Order confirmation"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Order confirmation page shows after successful checkout",
+        "Order number displayed prominently",
+        "Order details and items listed",
+        "Estimated delivery date shown",
+        "Order status visible",
+        "Option to view order history or return to home"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Create My Profile page allowing users to view and edit their profile information including name, email, phone number, and delivery addresses. Include form validation.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "12. my_profile",
+          "Profile management"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Profile page displays current user information",
+        "Users can edit name, email, phone number",
+        "Users can add/edit/delete delivery addresses",
+        "Form validation for all fields",
+        "Changes saved to backend successfully",
+        "Success/error messages displayed"
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "Implement product rating system allowing authenticated users to rate products from 1 to 5 stars. Display average rating on product cards and detail pages. Prevent duplicate ratings from same user.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Product rating (1–5 stars)",
+          "Rating system visible on product page"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can rate products with 1-5 star selection",
+        "Average rating calculated and displayed on product cards",
+        "Average rating shown on product detail pages",
+        "Users cannot rate the same product multiple times",
+        "Star rating interface is intuitive and accessible",
+        "Ratings persist in backend storage"
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "text": "Implement review system allowing authenticated users to write and submit reviews for products. Display all reviews on product detail page with reviewer name and date. Include pagination if many reviews exist.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Add review",
+          "View all reviews",
+          "Pagination for product listing"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can write and submit text reviews",
+        "Reviews displayed on product detail page",
+        "Each review shows reviewer name and submission date",
+        "Reviews paginated if more than a reasonable number exist",
+        "Form validation for review content",
+        "Reviews persist in backend storage"
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "text": "Implement pagination for product listing pages. Display products in pages with navigation controls (Previous, Next, page numbers). Allow configurable items per page.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Pagination for product listing",
+          "Pagination in product listing"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Product listings show limited items per page",
+        "Pagination controls display at bottom of product grid",
+        "Previous/Next buttons functional",
+        "Page numbers clickable and indicate current page",
+        "Smooth transitions between pages",
+        "Maintains filters/search when paginating"
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "text": "Create admin functionality to view all orders with details including order ID, customer name, items, total amount, status, and date. Allow admin to update order status.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "View orders"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin can view list of all orders",
+        "Order details display customer information, items, totals",
+        "Orders show current status and date",
+        "Admin can update order status (pending, processing, delivered, etc.)",
+        "Orders sortable and filterable",
+        "Search functionality for orders"
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "text": "Create admin functionality to manage users including viewing user list, user details, and ability to activate/deactivate user accounts.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Manage users"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin can view list of all registered users",
+        "User list shows name, email, registration date, status",
+        "Admin can view detailed user information",
+        "Admin can activate/deactivate user accounts",
+        "Users searchable and filterable",
+        "Changes reflected immediately in system"
+      ]
+    },
+    {
+      "id": "REQ-19",
+      "text": "Create backend data models in Motoko for Users, Admins, Products, Categories, Cart items, Wishlist items, Orders, Order items, Reviews, and Ratings with proper relationships and data structures. Implement stable storage for data persistence across canister upgrades.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Users table",
+          "Admin table",
+          "Products table",
+          "Categories table",
+          "Cart table",
+          "Wishlist table",
+          "Orders table",
+          "Order items table",
+          "Reviews table",
+          "Ratings table"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User type with fields for authentication and profile",
+        "Admin type with appropriate permissions",
+        "Product type with name, description, price, category, image",
+        "Category type for product organization",
+        "Cart type linking users to products with quantities",
+        "Wishlist type for saved products",
+        "Order type with customer info, items, total, status",
+        "OrderItem type for order line items",
+        "Review type with product ID, user ID, text, date",
+        "Rating type with product ID, user ID, stars",
+        "All relationships properly defined",
+        "Data persists across canister upgrades"
+      ]
+    },
+    {
+      "id": "REQ-20",
+      "text": "Ensure all pages are fully responsive across mobile, tablet, and desktop screen sizes. Implement mobile-friendly navigation with hamburger menu. Test layouts at common breakpoints.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "All pages must: Use Bootstrap. Be responsive",
+          "Sidebar navigation in dashboards"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All pages render correctly on mobile devices (320px+)",
+        "All pages render correctly on tablets (768px+)",
+        "All pages render correctly on desktop (1024px+)",
+        "Navigation collapses to hamburger menu on mobile",
+        "Dashboard sidebars collapse/adapt on mobile",
+        "Touch-friendly interface elements on mobile",
+        "No horizontal scrolling on any screen size"
+      ]
+    }
+  ],
+  "constraints": [
+    "Use Motoko for backend implementation, not Node.js/Express",
+    "Store data in Internet Computer canisters, not MySQL database",
+    "Use React with TypeScript for frontend",
+    "Use Tailwind CSS for styling instead of Bootstrap",
+    "Integrate Internet Identity for authentication",
+    "All features must work within Internet Computer constraints",
+    "No external database connections or third-party backend services"
+  ],
+  "nonGoals": [
+    "MySQL database integration",
+    "Node.js/Express backend",
+    "Bootstrap CSS framework",
+    "Third-party authentication services (Facebook, Google, etc.)",
+    "Real-time WebSocket features",
+    "SMS notifications",
+    "Email services integration",
+    "External payment gateway integration beyond basic payment page UI"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Premium hero banner featuring Indian farsan items (namkeen, sev, gathiya, sweets) with cultural aesthetic elements (hero-banner.dim_1920x600.png)",
+      "Category icon for Namkeen with Indian design motifs (category-namkeen.dim_200x200.png)",
+      "Category icon for Sev with Indian design motifs (category-sev.dim_200x200.png)",
+      "Category icon for Gathiya with Indian design motifs (category-gathiya.dim_200x200.png)",
+      "Category icon for Sweets with Indian design motifs (category-sweets.dim_200x200.png)",
+      "Category icon for Farsan with Indian design motifs (category-farsan.dim_200x200.png)",
+      "Product placeholder image for namkeen items showing traditional Indian snacks (product-namkeen-1.dim_400x400.png)",
+      "Product placeholder image for sev showing traditional preparation (product-sev-1.dim_400x400.png)",
+      "Product placeholder image for gathiya showing golden fried pieces (product-gathiya-1.dim_400x400.png)",
+      "Product placeholder image for sweets showing colorful Indian mithai (product-sweets-1.dim_400x400.png)",
+      "Decorative pattern background with Indian geometric or cultural motifs for page backgrounds (pattern-background.dim_1920x1080.png)",
+      "Shopping cart icon with cultural design elements (icon-cart.dim_64x64.png)",
+      "Wishlist heart icon with cultural design elements (icon-wishlist.dim_64x64.png)",
+      "User profile icon with cultural design elements (icon-profile.dim_64x64.png)"
+    ],
+    "edits": []
+  }
+}
